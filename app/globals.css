@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #C9A84C;
+  --color-gold-light: #E8C97A;
+  --color-gold-dark: #8B6914;
+  --color-dark: #0A0A0C;
+  --color-dark-surface: #111115;
+  --color-dark-card: #16161C;
+
+  --font-display: "Cormorant Garamond", serif;
+  --font-body: "Barlow", sans-serif;
+  --font-condensed: "Barlow Condensed", sans-serif;
+
+  --animate-fade-in-up: fadeInUp 0.8s ease forwards;
+  --animate-pulse-gold: pulseGold 2s ease-in-out infinite;
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulseGold {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.4); }
+    50%       { box-shadow: 0 0 0 8px rgba(201,168,76,0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #0A0A0C;
+  color: #F5F0E8;
+  font-family: "Barlow", sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0A0A0C; }
+::-webkit-scrollbar-thumb { background: #8B6914; border-radius: 2px; }
+
+/* ── Typography helpers ── */
+.font-display  { font-family: "Cormorant Garamond", serif !important; }
+.font-body     { font-family: "Barlow", sans-serif !important; }
+.font-condensed{ font-family: "Barlow Condensed", sans-serif !important; }
+
+/* ── Glassmorphism ── */
+.glass {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.glass-strong {
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+/* ── Gold gradient text ── */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #E8C97A 0%, #C9A84C 50%, #8B6914 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Gold divider line ── */
+.gold-line {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, #C9A84C, transparent);
+}
+
+/* ── Image zoom on hover ── */
+.img-zoom { overflow: hidden; }
+.img-zoom img {
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.img-zoom:hover img { transform: scale(1.08); }
+
+/* ── Gold CTA button ── */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(135deg, #8B6914, #C9A84C, #E8C97A, #C9A84C);
+  background-size: 200% auto;
+  color: #0A0A0C !important;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-position 0.4s ease, box-shadow 0.4s ease;
+  text-decoration: none;
+}
+.btn-gold:hover {
+  background-position: right center;
+  box-shadow: 0 0 30px rgba(201,168,76,0.45);
+}
+
+/* ── Ghost outline button ── */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(201,168,76,0.5);
+  color: #C9A84C;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+}
+.btn-ghost:hover {
+  background: rgba(201,168,76,0.1);
+  border-color: #C9A84C;
+  box-shadow: 0 0 20px rgba(201,168,76,0.2);
+}
+
+/* ── Animate on scroll utility ── */
+.anim-hidden {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.anim-hidden.anim-left  { transform: translateX(-40px); }
+.anim-hidden.anim-right { transform: translateX(40px); }
+.anim-hidden.anim-fade  { transform: none; }
+.anim-visible {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ── Focus ring ── */
+*:focus-visible { outline: 2px solid #C9A84C; outline-offset: 2px; }
+
+/* ── Navbar fixed top bar ── */
+.navbar-scrolled {
+  background: rgba(10,10,12,0.92) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+  box-shadow: 0 4px 40px rgba(0,0,0,0.6);
+}
